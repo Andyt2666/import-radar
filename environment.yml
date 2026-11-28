@@ -1,0 +1,7 @@
+name: import-radar
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python>=3.11
+  - pytest>=8.0

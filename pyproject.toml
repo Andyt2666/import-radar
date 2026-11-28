@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "import-radar"
+version = "0.1.0"
+description = "Zero-dependency Python AST architecture analyzer, circular import detector, coupling metrics engine, and Conda/pip dependency drift auditor."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Andyt2666" }]
+keywords = [
+  "ast",
+  "architecture",
+  "circular-imports",
+  "dependency-graph",
+  "conda",
+  "static-analysis",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+import-radar = "import_radar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.import-radar]
+layers = [
+  "import_radar.cli",
+  "import_radar.reporters",
+  "import_radar.rules",
+  "import_radar.manifests",
+  "import_radar.graph",
+  "import_radar.scanner",
+  "import_radar.models",
+]
+max_cycles = 0
+fail_on_phantom = true
+ignore_unused = ["pytest"]
